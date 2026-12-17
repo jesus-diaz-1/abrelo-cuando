@@ -1,11 +1,9 @@
 # Ábrelo cuando…
 
-Elige uno de seis sobres ilustrados y lee su carta. Tras leer todas aparece una posdata.
-
-Abre `index.html` directamente en el navegador. Usa el tacto o Tab y Enter para los botones. Recarga para empezar de nuevo.
+Elige un sobre y despega el sello para desplegar la carta. Guárdala o usa Escape. La posdata aparece al leer las seis.
 
 ## Edición
 
-Cada fila de `cartas` contiene un momento, un color, un trazo SVG y el cuerpo de la carta. Edita el primer y el último campo para personalizarla. El CSS, las ilustraciones y el JavaScript están dentro de `index.html`. Guarda en UTF-8 y prueba en móvil antes de subir el cambio a `main`. GitHub Pages usa la raíz de esa rama.
+En `cartas` edita el momento y el mensaje de cada fila. Los otros campos contienen color y dibujo del sello.
 
-Sin dependencias, cookies ni analítica. Todo lo que subas al repositorio será público.
+Los estilos, ilustraciones y controles viven en `index.html`. Guarda en UTF-8 y publica desde la raíz de `main` en GitHub Pages. Usa Tab y Enter o la pantalla táctil. Se respeta la preferencia de movimiento reducido. El repositorio es público, evita datos privados.

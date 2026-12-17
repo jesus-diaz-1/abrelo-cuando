@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="es">
+<html lang="es" data-version="2">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Ábrelo cuando…</title>
@@ -37,22 +37,35 @@ dialog svg{width:70px;height:70px;margin:auto}
 dialog p{line-height:31px;text-align:left}
 @media(max-width:600px){#box{grid-template-columns:1fr 1fr;padding:15px 10px;gap:16px 10px;margin:18px auto 24px}main{max-width:420px}h1{font-size:40px}header p{font-size:15px}}
 
+#box .out{opacity:0;transform:translateY(-45px)}
+dialog.closed{background:linear-gradient(145deg,#fff7,transparent),var(--color);padding:24px 14px;border-radius:5px;overflow:hidden auto}
+.closed:before{content:'';position:absolute;inset:0;background:#fffa;clip-path:polygon(0 0,100% 0,50% 46%);pointer-events:none}
+#seal{position:relative;margin-top:0;color:var(--ink);background:none;padding:0}
+#icon{display:block;filter:drop-shadow(0 5px 3px #32213140);margin-bottom:10px;transition:.3s}
+#seal:hover #icon{transform:rotate(-13deg) translateY(-6px)}
+dialog.closed[open]{animation:lift .6s both}
+@keyframes lift{from{opacity:0;transform:translateY(30%) scale(.55) rotate(-9deg)}}
+dialog.unfold[open]{animation:unfold .65s both;transform-origin:center top}
+@keyframes unfold{0%{transform:perspective(700px) rotateX(-72deg);opacity:.3}60%{transform:perspective(700px) rotateX(7deg)}}
+dialog h2{font-size:30px}
+#paper{font-size:19px}
+dialog{max-height:88svh}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 </style>
 <body>
-<main><header><small>Correo de bolsillo &nbsp; • &nbsp; 06 cartas</small><h1>Ábrelo cuando…</h1><p>Elige el sobre que necesites hoy.</p></header><div id="box"></div><small aria-live="polite" id="count">Seis sobres por abrir</small></main>
-<dialog aria-labelledby="title"><div id="icon"></div><h2 id="title"></h2><p></p><form method="dialog"><button>Guardar en la caja</button></form></dialog>
+<main><header><small>De mi puño y letra</small><h1>Ábrelo cuando…</h1></header><div id="box"></div><small aria-live="polite" id="count">Para cuando no esté a tu lado</small></main>
+<dialog aria-labelledby="title"><button id="seal"><span id="icon"></span><span>Despegar el sello</span></button><h2 id="title"></h2><p id="paper" hidden></p><form method="dialog"><button>Guardar en la caja</button></form></dialog>
 <footer>Hecho por Emmanuel</footer>
 <script>
 'use strict';
 const $=s=>document.querySelector(s);
 const cartas=[
-['me extrañes','#ffbaba','M0 16C-42 -10 -12 -26 0 -10C12 -26 42 -10 0 16','Dejé un abrazo doblado en este sobre. Ábrelo despacio, que lo hice de esos que duran un poquito más de lo normal. Yo también tengo ganas de verte.'],
-['no duermas','#bdcafa','M13 12A19 19 0 1 1 -5 -18Q-13 11 13 12','Imagina que te hago un huequito a mi lado. Afloja los hombros. Podemos dejar las preguntas para mañana y quedarnos aquí, escuchando cómo se hace el silencio.'],
-['dudes de ti','#ffda8a','M0 -21L6 -7L21 -5L10 5L13 20L0 12L-13 20L-10 5L-21 -5L-6 -7Z','Ojalá pudieras mirarte un ratito desde aquí. Verías las veces que empezaste de nuevo sin que nadie aplaudiera. Yo sí las vi. Y qué orgullo me das.'],
-['llueva','#afe2da','M-20 5Q0 -32 20 5Q14 0 8 5Q0 0 -8 5Q-14 0 -20 5ZM0 4V14Q1 22 8 16','Hoy invito yo. Una ventana con gotitas, dos tazas calientes y una canción de esas que cantamos mal a propósito. Elige tú la canción.'],
-['algo te salga bien','#ffd0a8','M-17 18L-7 -10L12 8ZM4 -7L14 -17M-2 -12L-5 -20M12 -1L21 -3','¡Ven, cuéntamelo todo! Quiero saber hasta qué cara pusiste al enterarte. Me hace muy feliz que te pasen cosas bonitas, y todavía más que me dejes celebrarlas contigo.'],
-['quieras un beso','#efbcdf','M-21 0Q-6 -15 0 -8Q6 -15 21 0Q0 27 -21 0M-20 0Q0 4 20 0','Vale por un beso en la frente, otro en la punta de la nariz y uno donde tú elijas. Este sobre tiene truco. Cada vez que lo abres, vuelve a estar lleno.']
+['me extrañes','#ffbaba','M0 16C-42 -10 -12 -26 0 -10C12 -26 42 -10 0 16','Hoy te guardé el lado frío de la almohada. Se me olvida a ratos que estás lejos y estiro la mano para tocarte la espalda. Cuando vuelvas, pienso dormir abrazándote aunque haga calor.'],
+['no duermas','#bdcafa','M13 12A19 19 0 1 1 -5 -18Q-13 11 13 12','Si estuviera ahí, te haría dibujitos con la punta de los dedos en la espalda. Tú adivinarías un sol, una luna, una casa. Y a mitad de tu respuesta te vencería el sueño entre mis brazos.'],
+['dudes de ti','#ffda8a','M0 -21L6 -7L21 -5L10 5L13 20L0 12L-13 20L-10 5L-21 -5L-6 -7Z','Me sé de memoria la carita que pones antes de atreverte a algo. Respiras hondo y aprietas los labios. Si hoy te tiembla la mano, aquí tienes la mía. Aprieta todo lo que quieras.'],
+['llueva','#afe2da','M-20 5Q0 -32 20 5Q14 0 8 5Q0 0 -8 5Q-14 0 -20 5ZM0 4V14Q1 22 8 16','Tengo una cita pendiente contigo. Una sola sombrilla, una panadería de camino y dos chocolates bien calientes. Te aviso desde ahora que voy a caminar despacito.'],
+['algo te salga bien','#ffd0a8','M-17 18L-7 -10L12 8ZM4 -7L14 -17M-2 -12L-5 -20M12 -1L21 -3','Quiero que me marques aunque sean las tres de la mañana. Quiero oír cómo se te atropellan las palabras con la emoción y presumirte al día siguiente hasta con quien me venda el café.'],
+['quieras un beso','#efbcdf','M-21 0Q-6 -15 0 -8Q6 -15 21 0Q0 27 -21 0M-20 0Q0 4 20 0','Te debo uno de esos besos que empiezan en la mejilla y se desvían un poquito. Y si sonríes justo cuando estoy por llegar, ya sabes que voy a querer otro.']
 ];
 const leidas=new Set();
 cartas.forEach(([momento,color,trazo,cuerpo],i)=>{
@@ -60,11 +73,19 @@ cartas.forEach(([momento,color,trazo,cuerpo],i)=>{
  b.style.cssText='--color:'+color+';--angle:'+(i%2?3:-3)+'deg';
  b.innerHTML=`<svg viewBox="0 0 180 91" aria-hidden="true"><path fill="#fff" opacity=".4" d="M0 0L90 67L180 0Z"/><path fill="none" stroke="#45365b44" stroke-width="2" d="M0 0L90 67L180 0M0 90L57 42M180 90L123 42"/><g transform="translate(61 25) scale(.32)">${sello}</g></svg><span>${momento}</span>`;
  b.onclick=()=>{
+ const d=$('dialog'),paper=$('#paper'),seal=$('#seal');
+ d.className='closed';paper.hidden=true;seal.hidden=false;
+ d.style.setProperty('--color',color);$('#icon').innerHTML=sello;
+ $('#title').textContent='Cuando '+momento;paper.textContent=cuerpo;
+ seal.onclick=()=>{
  leidas.add(i);b.className='read';b.setAttribute('aria-label',momento+', leída');
- $('#count').textContent=leidas.size===6?'Posdata · Te quiero en todos tus días':leidas.size+' de 6 cartas leídas';
- $('dialog').style.setProperty('--color',color);$('#icon').innerHTML=sello;
- $('#title').textContent='Cuando '+momento; $('dialog p').textContent=cuerpo;
- $('dialog').showModal();
+ $('#count').textContent=leidas.size===6?'P. D. La próxima te la leo al oído.':'Con amor, para ti';
+ d.className='unfold';paper.hidden=false;seal.hidden=true;
+ $('form button').focus({preventScroll:true});
+ };
+ b.classList.add('out');
+ d.onclose=()=>{b.classList.remove('out');b.focus({preventScroll:true})};
+ d.showModal();
  };
  $('#box').append(b);
 });
