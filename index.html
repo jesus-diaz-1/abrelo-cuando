@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="es">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ábrelo cuando…</title>
+<meta name="description" content="Elige uno de seis sobres ilustrados y lee su carta. Tras leer todas aparece una posdata.">
+<link rel="icon" href="data:,">
+<style>
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;min-height:100svh;display:flex;flex-direction:column;text-align:center;font:17px/1.45 system-ui,sans-serif}
+main{margin:auto;width:100%;padding:32px 16px 16px}
+footer{align-self:flex-end;padding:12px 20px 16px;font:12px system-ui}
+h1,h2,p{margin:0}h1,h2{font:normal clamp(38px,7vw,76px)/1.05 Georgia,serif;letter-spacing:-.045em}
+small{font:bold 11px/1.6 system-ui;letter-spacing:.2em;text-transform:uppercase}
+button,a{color:inherit;font:inherit;cursor:pointer;touch-action:manipulation}
+button{background:none;border:0;padding:0;min-height:44px;min-width:44px}
+:focus-visible{outline:3px solid currentColor;outline-offset:3px}
+svg{display:block;width:100%;pointer-events:none}
+dialog{width:min(92%,425px);padding:32px 24px;border:none;color:inherit;background:#fffbef;box-shadow:0 18px 80px #26173536}
+dialog[open]{animation:appear .45s ease-out}
+dialog::backdrop{background:#26163385;backdrop-filter:blur(6px)}
+dialog h2{font-size:36px;margin:14px 0}
+dialog p{font:20px/1.55 Georgia,serif;white-space:pre-line}
+dialog button,.pill{background:var(--ink);color:white;padding:10px 22px;border-radius:30px;margin-top:18px;font:600 15px system-ui}
+@keyframes appear{from{opacity:0;transform:translateY(15px)}}
+
+body{--ink:#343454;color:var(--ink);background-color:#efeafa;background-image:linear-gradient(#cfc4e548 1px,transparent 1px),linear-gradient(90deg,#cfc4e548 1px,transparent 1px);background-size:24px 24px}
+main{max-width:790px}
+h1{font-style:italic;font-weight:bold;margin:12px 0}
+#box{margin:32px auto 22px;display:grid;grid-template-columns:repeat(3,1fr);background:#73524b;border:9px solid #aa7360;border-radius:18px;padding:24px;gap:25px 18px;box-shadow:inset 2px 7px 14px #392431aa,0 10px #814939,0 24px 26px #5c384a38}
+#box button{position:relative;background:var(--color);transform:rotate(var(--angle));transition:.3s;box-shadow:0 6px 10px #331a3080;border-radius:5px}
+#box button:hover,#box button:focus-visible{transform:translateY(-8px);outline-color:white}
+#box button span{display:block;font:bold clamp(15px,2.5vw,19px)/1.2 Georgia;padding:0 3px 14px}
+.read:after{content:"✓";background:#343454;color:white;position:absolute;top:-8px;right:-6px;border-radius:50%;width:24px;font:16px/24px system-ui}
+dialog{background:repeating-linear-gradient(#fffdf2 0 30px,#e2dfed 30px 31px);border-top:10px solid var(--color)}
+dialog svg{width:70px;height:70px;margin:auto}
+dialog p{line-height:31px;text-align:left}
+@media(max-width:600px){#box{grid-template-columns:1fr 1fr;padding:15px 10px;gap:16px 10px;margin:18px auto 24px}main{max-width:420px}h1{font-size:40px}header p{font-size:15px}}
+
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
+<body>
+<main><header><small>Correo de bolsillo &nbsp; • &nbsp; 06 cartas</small><h1>Ábrelo cuando…</h1><p>Elige el sobre que necesites hoy.</p></header><div id="box"></div><small aria-live="polite" id="count">Seis sobres por abrir</small></main>
+<dialog aria-labelledby="title"><div id="icon"></div><h2 id="title"></h2><p></p><form method="dialog"><button>Guardar en la caja</button></form></dialog>
+<footer>Hecho por Emmanuel</footer>
+<script>
+'use strict';
+const $=s=>document.querySelector(s);
+const cartas=[
+['me extrañes','#ffbaba','M0 16C-42 -10 -12 -26 0 -10C12 -26 42 -10 0 16','Dejé un abrazo doblado en este sobre. Ábrelo despacio, que lo hice de esos que duran un poquito más de lo normal. Yo también tengo ganas de verte.'],
+['no duermas','#bdcafa','M13 12A19 19 0 1 1 -5 -18Q-13 11 13 12','Imagina que te hago un huequito a mi lado. Afloja los hombros. Podemos dejar las preguntas para mañana y quedarnos aquí, escuchando cómo se hace el silencio.'],
+['dudes de ti','#ffda8a','M0 -21L6 -7L21 -5L10 5L13 20L0 12L-13 20L-10 5L-21 -5L-6 -7Z','Ojalá pudieras mirarte un ratito desde aquí. Verías las veces que empezaste de nuevo sin que nadie aplaudiera. Yo sí las vi. Y qué orgullo me das.'],
+['llueva','#afe2da','M-20 5Q0 -32 20 5Q14 0 8 5Q0 0 -8 5Q-14 0 -20 5ZM0 4V14Q1 22 8 16','Hoy invito yo. Una ventana con gotitas, dos tazas calientes y una canción de esas que cantamos mal a propósito. Elige tú la canción.'],
+['algo te salga bien','#ffd0a8','M-17 18L-7 -10L12 8ZM4 -7L14 -17M-2 -12L-5 -20M12 -1L21 -3','¡Ven, cuéntamelo todo! Quiero saber hasta qué cara pusiste al enterarte. Me hace muy feliz que te pasen cosas bonitas, y todavía más que me dejes celebrarlas contigo.'],
+['quieras un beso','#efbcdf','M-21 0Q-6 -15 0 -8Q6 -15 21 0Q0 27 -21 0M-20 0Q0 4 20 0','Vale por un beso en la frente, otro en la punta de la nariz y uno donde tú elijas. Este sobre tiene truco. Cada vez que lo abres, vuelve a estar lleno.']
+];
+const leidas=new Set();
+cartas.forEach(([momento,color,trazo,cuerpo],i)=>{
+ const b=document.createElement('button'),sello=`<svg height="180" viewBox="-32 -32 64 64"><circle r="30" fill="#fff8e9"/><circle r="27" stroke="#514364" stroke-dasharray="2 3" fill="none"/><path d="${trazo}" fill="${color}" stroke="#49395b" stroke-linejoin="round" stroke-width="2.4"/></svg>`;
+ b.style.cssText='--color:'+color+';--angle:'+(i%2?3:-3)+'deg';
+ b.innerHTML=`<svg viewBox="0 0 180 91" aria-hidden="true"><path fill="#fff" opacity=".4" d="M0 0L90 67L180 0Z"/><path fill="none" stroke="#45365b44" stroke-width="2" d="M0 0L90 67L180 0M0 90L57 42M180 90L123 42"/><g transform="translate(61 25) scale(.32)">${sello}</g></svg><span>${momento}</span>`;
+ b.onclick=()=>{
+ leidas.add(i);b.className='read';b.setAttribute('aria-label',momento+', leída');
+ $('#count').textContent=leidas.size===6?'Posdata · Te quiero en todos tus días':leidas.size+' de 6 cartas leídas';
+ $('dialog').style.setProperty('--color',color);$('#icon').innerHTML=sello;
+ $('#title').textContent='Cuando '+momento; $('dialog p').textContent=cuerpo;
+ $('dialog').showModal();
+ };
+ $('#box').append(b);
+});
+</script>
+</body></html>
