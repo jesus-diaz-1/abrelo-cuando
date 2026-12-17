@@ -1,93 +1,119 @@
 <!doctype html>
-<html lang="es" data-version="2">
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Ábrelo cuando…</title>
-<meta name="description" content="Elige uno de seis sobres ilustrados y lee su carta. Tras leer todas aparece una posdata.">
-<link rel="icon" href="data:,">
+<html lang="es" data-version="3">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Ábrelo cuando…</title><meta name="description" content="Seis cartas que me da pena leerte en voz alta."><link rel="icon" href="data:,">
 <style>
-*{box-sizing:border-box}
-body{margin:0;min-height:100vh;min-height:100svh;display:flex;flex-direction:column;text-align:center;font:17px/1.45 system-ui,sans-serif}
-main{margin:auto;width:100%;padding:32px 16px 16px}
-footer{align-self:flex-end;padding:12px 20px 16px;font:12px system-ui}
-h1,h2,p{margin:0}h1,h2{font:normal clamp(38px,7vw,76px)/1.05 Georgia,serif;letter-spacing:-.045em}
-small{font:bold 11px/1.6 system-ui;letter-spacing:.2em;text-transform:uppercase}
-button,a{color:inherit;font:inherit;cursor:pointer;touch-action:manipulation}
-button{background:none;border:0;padding:0;min-height:44px;min-width:44px}
-:focus-visible{outline:3px solid currentColor;outline-offset:3px}
-svg{display:block;width:100%;pointer-events:none}
-dialog{width:min(92%,425px);padding:32px 24px;border:none;color:inherit;background:#fffbef;box-shadow:0 18px 80px #26173536}
-dialog[open]{animation:appear .45s ease-out}
-dialog::backdrop{background:#26163385;backdrop-filter:blur(6px)}
-dialog h2{font-size:36px;margin:14px 0}
-dialog p{font:20px/1.55 Georgia,serif;white-space:pre-line}
-dialog button,.pill{background:var(--ink);color:white;padding:10px 22px;border-radius:30px;margin-top:18px;font:600 15px system-ui}
-@keyframes appear{from{opacity:0;transform:translateY(15px)}}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;min-height:100svh;font:17px/1.4 system-ui,sans-serif;text-align:center;display:flex;flex-direction:column;overflow-x:hidden}
+main{width:100%;margin:auto}h1,h2,p,figure{margin:0}
+button,a,input{touch-action:manipulation;cursor:pointer;color:inherit;font:inherit;-webkit-tap-highlight-color:transparent}
+button{padding:0;min-width:44px;min-height:44px;border:none;background:none}
+button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid currentColor;outline-offset:4px}
+svg{display:block;width:100%;pointer-events:none}footer{align-self:end;font:12px/1.4 system-ui;padding:12px 16px max(12px,env(safe-area-inset-bottom));z-index:2}
+[hidden]{display:none!important}
 
-body{--ink:#343454;color:var(--ink);background-color:#efeafa;background-image:linear-gradient(#cfc4e548 1px,transparent 1px),linear-gradient(90deg,#cfc4e548 1px,transparent 1px);background-size:24px 24px}
-main{max-width:790px}
-h1{font-style:italic;font-weight:bold;margin:12px 0}
-#box{margin:32px auto 22px;display:grid;grid-template-columns:repeat(3,1fr);background:#73524b;border:9px solid #aa7360;border-radius:18px;padding:24px;gap:25px 18px;box-shadow:inset 2px 7px 14px #392431aa,0 10px #814939,0 24px 26px #5c384a38}
-#box button{position:relative;background:var(--color);transform:rotate(var(--angle));transition:.3s;box-shadow:0 6px 10px #331a3080;border-radius:5px}
-#box button:hover,#box button:focus-visible{transform:translateY(-8px);outline-color:white}
-#box button span{display:block;font:bold clamp(15px,2.5vw,19px)/1.2 Georgia;padding:0 3px 14px}
-.read:after{content:"✓";background:#343454;color:white;position:absolute;top:-8px;right:-6px;border-radius:50%;width:24px;font:16px/24px system-ui}
-dialog{background:repeating-linear-gradient(#fffdf2 0 30px,#e2dfed 30px 31px);border-top:10px solid var(--color)}
-dialog svg{width:70px;height:70px;margin:auto}
-dialog p{line-height:31px;text-align:left}
-@media(max-width:600px){#box{grid-template-columns:1fr 1fr;padding:15px 10px;gap:16px 10px;margin:18px auto 24px}main{max-width:420px}h1{font-size:40px}header p{font-size:15px}}
+body{color:#772534;background:#ffead7;background-image:linear-gradient(90deg,#e14d5020 50%,transparent 50%),linear-gradient(#e14d5020 50%,transparent 50%);background-size:42px 42px}
+main{padding:22px 0;max-width:760px}
+h1{font:bold italic clamp(40px,9vw,74px)/1 Georgia;letter-spacing:-.055em;color:#9b1c38;text-shadow:2px 2px #fff2db}
+header p{font:italic 19px Georgia;margin:10px 12px}
+#mailbox{display:block;margin:auto;position:relative;width:min(88%,45svh,380px);filter:drop-shadow(0 14px 10px #94392729);transition:.5s}
+#flag{transform-origin:246px 145px;animation:wave 2s ease-in-out infinite alternate}
+@keyframes wave{to{transform:rotate(19deg)}}
+#post{transform-origin:110px 155px;animation:bob 1.7s ease-in-out infinite alternate}
+@keyframes bob{to{transform:translateY(-12px) rotate(-6deg)}}
+#mailbox span,.red{display:inline-block;background:#a9223e;color:#fff5dc;font:bold 16px system-ui;padding:12px 24px;border-radius:30px;box-shadow:0 4px #6b172e}
+#mailbox:hover{transform:translateY(-6px)}
+#tray{display:grid;grid-template-columns:repeat(3,1fr);gap:16px 12px;margin:28px 16px 16px;perspective:800px}
+.letter{position:relative;aspect-ratio:1.38;background:var(--paper);border:1px solid #7d26434a;border-radius:5px;box-shadow:0 7px 10px #74262e35,inset 0 -4px #7d264312;transform:rotate(var(--r));animation:scatter .6s var(--d) backwards;transition:transform .3s}
+.letter:hover,.letter:focus-visible{transform:translateY(-6px) rotate(0deg)}
+@keyframes scatter{from{transform:translate(var(--x),-100px) scale(.3) rotate(-27deg);opacity:0}}
+.letter:before,.envelope:before{content:'';position:absolute;inset:0;background:linear-gradient(155deg,#fffc,#ffffff29);clip-path:polygon(0 0,100% 0,50% 66%)}
+.letter b{position:absolute;left:0;right:0;bottom:7%;font:bold clamp(14px,2.4vw,19px) Georgia}
+.seal{color:#fff3d3;background:radial-gradient(circle at 35% 30%,#ed6671,#b3213c 67%,#67132a);border-radius:53% 47% 46% 54%;border:3px double #fba098;box-shadow:1px 4px 4px #501e2844;display:grid;place-items:center}
+.letter .seal{position:absolute;top:17%;left:36%;width:28%;aspect-ratio:1;font:bold 22px Georgia}
+.letter.read:after{content:'✓';position:absolute;right:5%;top:4%;color:#8d1338;font-weight:bold}
+#ps{min-height:40px;font:italic 18px Georgia;padding:10px}
+dialog{color:inherit;width:min(93vw,415px);padding:10px;border:none;background:none;overflow:visible;perspective:850px}
+dialog::backdrop{background:#5823389c;backdrop-filter:blur(7px)}
+dialog[open]{animation:take .5s both}
+@keyframes take{from{transform:translateY(100px) scale(.6) rotate(19deg);opacity:0}}
+.envelope{height:245px;position:relative;background:var(--paper);border-radius:9px;box-shadow:0 17px 38px #37142f57;display:flex;align-items:end;justify-content:center;padding-bottom:22px;font:bold italic 29px Georgia}
+#peel{position:absolute;top:28%;width:90px;height:90px;touch-action:none;font:bold 37px Georgia;transition:box-shadow .2s;animation:pulse 1s infinite alternate}
+@keyframes pulse{to{box-shadow:0 0 0 10px #fff5,0 5px 9px #86234b55}}
+#peel:after{content:'↗';position:absolute;top:-18px;right:-22px;color:#932542;font-size:23px}
+#note{background:repeating-linear-gradient(#fffaf0 0 28px,#eddacd 28px 29px);padding:24px 20px 20px;box-shadow:0 8px 20px #4f112d4d;transform-origin:top;animation:fold .54s both;border-top:8px solid var(--paper);border-radius:4px;max-height:78svh;overflow:auto}
+@keyframes fold{from{transform:rotateX(-80deg);opacity:0}}
+#note h2{font:bold italic 31px/1.1 Georgia;margin:6px 0 20px}
+#note p{font:19px/29px Georgia;text-align:left}
+#surprise{margin:18px auto 10px;min-height:78px;display:block;position:relative;color:#a91f38}
+#surprise strong{font-size:39px;display:block;animation:bounce 1.5s infinite alternate}
+#surprise span{font-size:15px;font-weight:bold}
+@keyframes bounce{to{transform:translateY(-5px) rotate(9deg)}}
+#note #extra{font:italic bold 19px/1.3 Georgia;text-align:center;background:#ffe2bb;padding:13px;transform:rotate(-2deg);animation:pop .45s}
+@keyframes pop{from{opacity:0;transform:scale(.2)}}
+form{margin:17px auto 0}
+@media(max-width:600px){#tray{grid-template-columns:1fr 1fr;max-width:418px;margin:18px auto;padding:0 14px}main{padding:23px 0 8px}header p{font-size:17px}.letter b{font-size:clamp(14px,4vw,18px)}}
 
-#box .out{opacity:0;transform:translateY(-45px)}
-dialog.closed{background:linear-gradient(145deg,#fff7,transparent),var(--color);padding:24px 14px;border-radius:5px;overflow:hidden auto}
-.closed:before{content:'';position:absolute;inset:0;background:#fffa;clip-path:polygon(0 0,100% 0,50% 46%);pointer-events:none}
-#seal{position:relative;margin-top:0;color:var(--ink);background:none;padding:0}
-#icon{display:block;filter:drop-shadow(0 5px 3px #32213140);margin-bottom:10px;transition:.3s}
-#seal:hover #icon{transform:rotate(-13deg) translateY(-6px)}
-dialog.closed[open]{animation:lift .6s both}
-@keyframes lift{from{opacity:0;transform:translateY(30%) scale(.55) rotate(-9deg)}}
-dialog.unfold[open]{animation:unfold .65s both;transform-origin:center top}
-@keyframes unfold{0%{transform:perspective(700px) rotateX(-72deg);opacity:.3}60%{transform:perspective(700px) rotateX(7deg)}}
-dialog h2{font-size:30px}
-#paper{font-size:19px}
-dialog{max-height:88svh}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 </style>
-<body>
-<main><header><small>De mi puño y letra</small><h1>Ábrelo cuando…</h1></header><div id="box"></div><small aria-live="polite" id="count">Para cuando no esté a tu lado</small></main>
-<dialog aria-labelledby="title"><button id="seal"><span id="icon"></span><span>Despegar el sello</span></button><h2 id="title"></h2><p id="paper" hidden></p><form method="dialog"><button>Guardar en la caja</button></form></dialog>
+<body><main>
+<header><h1>Ábrelo cuando…</h1><p>Me da penita leerte esto en voz alta.</p></header>
+<button id="mailbox" aria-label="Abrir el buzón"><svg viewBox="0 0 360 342" aria-hidden="true">
+<defs><linearGradient id="ruby" x2="0" y2="1"><stop stop-color="#fc9983"/><stop offset=".26" stop-color="#e84050"/><stop offset="1" stop-color="#a91f3a"/></linearGradient></defs>
+<ellipse cx="180" cy="309" rx="128" ry="17" fill="#ad4d4d30"/>
+<path d="M165 210H215V303H165Z" fill="#b37550"/><path d="M166 206H201V302H166Z" fill="#f4af71"/>
+<path d="M44 215V130Q44 57 118 57H236Q313 57 313 130V215Z" fill="url(#ruby)" stroke="#802138" stroke-width="4"/>
+<path d="M50 210V125C50 46 176 44 176 125V210Z" fill="#65203a" stroke="#ffb393" stroke-width="9"/>
+<path d="M178 209H310M195 79Q284 67 294 123" fill="none" stroke="#ffba9c" stroke-width="4"/>
+<g id="flag"><path d="M246 145V32H307V67H246" fill="#ffdc77" stroke="#84243c" stroke-width="8" stroke-linejoin="round"/><circle cx="246" cy="145" r="13" fill="#ffd286" stroke="#8f3143" stroke-width="4"/></g>
+<path d="M44 212L14 263Q8 282 39 282H111Q137 282 147 261L179 212Z" fill="#e66268" stroke="#852739" stroke-width="4"/>
+<g id="post"><rect x="44" y="127" width="131" height="88" rx="4" fill="#fff5d6" stroke="#ae5645" stroke-width="3"/><path d="M45 129L110 176L174 129M45 213L92 165M173 213L127 165" fill="none" stroke="#e29d82" stroke-width="3"/>
+<path d="M110 193C59 152 103 147 110 166C122 145 161 157 110 193" fill="#e62653"/></g>
+<g transform="translate(20 109) rotate(0)"><path d="M0 -21Q1 -2 14 0Q2 1 0 21Q-2 1 -14 0Q-2 -1 0 -21" fill="#ffb822" stroke="#974e2b"/></g><g transform="translate(306 223) rotate(16)"><path d="M0 -21Q1 -2 14 0Q2 1 0 21Q-2 1 -14 0Q-2 -1 0 -21" fill="#ffb822" stroke="#974e2b"/></g><g transform="translate(315 90) rotate(32)"><path d="M0 -21Q1 -2 14 0Q2 1 0 21Q-2 1 -14 0Q-2 -1 0 -21" fill="#ffb822" stroke="#974e2b"/></g><g transform="translate(57 51) rotate(48)"><path d="M0 -21Q1 -2 14 0Q2 1 0 21Q-2 1 -14 0Q-2 -1 0 -21" fill="#ffb822" stroke="#974e2b"/></g></svg><span>Correo para ti ♥</span></button>
+<div id="tray" hidden></div><div role="status" id="ps" hidden></div>
+</main><dialog aria-labelledby="moment"><div class="envelope"><button class="seal" id="peel" aria-label="Despegar el sello"></button><span id="moment"></span></div>
+<article id="note" hidden><h2></h2><p></p><button id="surprise"><strong></strong><span></span></button><p id="extra" hidden></p></article>
+<form method="dialog"><button class="red">Guardar</button></form></dialog>
 <footer>Hecho por Emmanuel</footer>
 <script>
 'use strict';
-const $=s=>document.querySelector(s);
+const $=s=>document.querySelector(s),all=s=>Array.from(document.querySelectorAll(s)),reduce=matchMedia('(prefers-reduced-motion: reduce)');
 const cartas=[
-['me extrañes','#ffbaba','M0 16C-42 -10 -12 -26 0 -10C12 -26 42 -10 0 16','Hoy te guardé el lado frío de la almohada. Se me olvida a ratos que estás lejos y estiro la mano para tocarte la espalda. Cuando vuelvas, pienso dormir abrazándote aunque haga calor.'],
-['no duermas','#bdcafa','M13 12A19 19 0 1 1 -5 -18Q-13 11 13 12','Si estuviera ahí, te haría dibujitos con la punta de los dedos en la espalda. Tú adivinarías un sol, una luna, una casa. Y a mitad de tu respuesta te vencería el sueño entre mis brazos.'],
-['dudes de ti','#ffda8a','M0 -21L6 -7L21 -5L10 5L13 20L0 12L-13 20L-10 5L-21 -5L-6 -7Z','Me sé de memoria la carita que pones antes de atreverte a algo. Respiras hondo y aprietas los labios. Si hoy te tiembla la mano, aquí tienes la mía. Aprieta todo lo que quieras.'],
-['llueva','#afe2da','M-20 5Q0 -32 20 5Q14 0 8 5Q0 0 -8 5Q-14 0 -20 5ZM0 4V14Q1 22 8 16','Tengo una cita pendiente contigo. Una sola sombrilla, una panadería de camino y dos chocolates bien calientes. Te aviso desde ahora que voy a caminar despacito.'],
-['algo te salga bien','#ffd0a8','M-17 18L-7 -10L12 8ZM4 -7L14 -17M-2 -12L-5 -20M12 -1L21 -3','Quiero que me marques aunque sean las tres de la mañana. Quiero oír cómo se te atropellan las palabras con la emoción y presumirte al día siguiente hasta con quien me venda el café.'],
-['quieras un beso','#efbcdf','M-21 0Q-6 -15 0 -8Q6 -15 21 0Q0 27 -21 0M-20 0Q0 4 20 0','Te debo uno de esos besos que empiezan en la mejilla y se desvían un poquito. Y si sonríes justo cuando estoy por llegar, ya sabes que voy a querer otro.']
+['me extrañes','♥','#f9abaf','Me puse tu canción en un audífono y dejé el otro libre. Costumbre de cuando nos sentamos juntitos en el camión. Me haces falta de este lado.','Cobrar abrazo','Vale por un abrazo de esos en los que te levanto del piso tantito.'],
+['no duermas','☾','#bac5f1','¿Y si te llamo y contamos las veces que decimos «ya, ahora sí cuelga»? La última vez perdí la cuenta. La verdad es que me encanta oírte medio dormida.','Pedir buenas noches','Muá. Ese fue en la frente. El de la nariz te lo guardo para mañana.'],
+['dudes de ti','✦','#ffce87','Desde aquí se ve clarito lo valiente que eres. Hasta cuando te da miedo, respiras hondo, te acomodas el pelo y lo intentas. Esa parte de ti me trae loco.','Mirar por mi lado','Qué suerte la mía poder decir «esa de ahí es mi novia».'],
+['llueva','☂','#96d9c5','Propongo una cita de bajo presupuesto. Un paraguas chiquito, dos elotes con mucho limón y la excusa perfecta para caminar pegados.','Abrir el paraguas','Ups. Solo cabe una. ¿Me haces huequito?'],
+['te dé hambre','✿','#ecb0dd','Te iba a guardar la última papa. Bueno, me la comí. Ya pedí otras dos órdenes, una para ti y la otra para que me sigas robando de las mías.','Abrir la bolsita','Trae papas, extra de salsa y una invitación para salir el viernes.'],
+['quieras un beso','♡','#ff998a','Te voy a decir un secreto. Cuando estoy platicando contigo y de pronto se me va la idea, es porque me quedé mirando tu boca.','Mandar un beso','Me llegó. Ahora ven por el tuyo, que ese sí es en persona.']
 ];
-const leidas=new Set();
-cartas.forEach(([momento,color,trazo,cuerpo],i)=>{
- const b=document.createElement('button'),sello=`<svg height="180" viewBox="-32 -32 64 64"><circle r="30" fill="#fff8e9"/><circle r="27" stroke="#514364" stroke-dasharray="2 3" fill="none"/><path d="${trazo}" fill="${color}" stroke="#49395b" stroke-linejoin="round" stroke-width="2.4"/></svg>`;
- b.style.cssText='--color:'+color+';--angle:'+(i%2?3:-3)+'deg';
- b.innerHTML=`<svg viewBox="0 0 180 91" aria-hidden="true"><path fill="#fff" opacity=".4" d="M0 0L90 67L180 0Z"/><path fill="none" stroke="#45365b44" stroke-width="2" d="M0 0L90 67L180 0M0 90L57 42M180 90L123 42"/><g transform="translate(61 25) scale(.32)">${sello}</g></svg><span>${momento}</span>`;
+const dialog=$('dialog'),seen=new Set();
+let current=0,pos=null;
+cartas.forEach(([label,icon,color],i)=>{
+ const b=document.createElement('button');b.className='letter';
+ b.style.cssText='--paper:'+color+';--r:'+(i%2?3:-3)+'deg;--d:'+i*.08+'s;--x:'+(i%2?-90:90)+'px';
+ b.innerHTML='<span aria-hidden="true" class="seal">'+icon+'</span><b>'+label+'</b>';
  b.onclick=()=>{
- const d=$('dialog'),paper=$('#paper'),seal=$('#seal');
- d.className='closed';paper.hidden=true;seal.hidden=false;
- d.style.setProperty('--color',color);$('#icon').innerHTML=sello;
- $('#title').textContent='Cuando '+momento;paper.textContent=cuerpo;
- seal.onclick=()=>{
- leidas.add(i);b.className='read';b.setAttribute('aria-label',momento+', leída');
- $('#count').textContent=leidas.size===6?'P. D. La próxima te la leo al oído.':'Con amor, para ti';
- d.className='unfold';paper.hidden=false;seal.hidden=true;
- $('form button').focus({preventScroll:true});
+ current=i;dialog.style.setProperty('--paper',color);
+ $('#moment').textContent='Cuando '+label;$('#peel').textContent=icon;$('#peel').style.transform='';pos=null;
+ $('.envelope').hidden=false;$('#note').hidden=true;$('#extra').hidden=true;$('#surprise').hidden=false;
+ dialog.showModal()
  };
- b.classList.add('out');
- d.onclose=()=>{b.classList.remove('out');b.focus({preventScroll:true})};
- d.showModal();
- };
- $('#box').append(b);
+ $('#tray').append(b)
 });
-</script>
-</body></html>
+$('#mailbox').onclick=()=>{$('#mailbox').hidden=true;$('#tray').hidden=false;$('#ps').hidden=false;$('.letter').focus({preventScroll:true})};
+function peel(){
+ if($('.envelope').hidden)return;
+ const [label,icon,color,body,action,extra]=cartas[current];
+ $('.envelope').hidden=true;$('#note').hidden=false;
+ $('h2').textContent='Cuando '+label;$('#note p').textContent=body;
+ $('#surprise strong').textContent=icon;$('#surprise span').textContent=action;
+ $('#extra').textContent=extra;dialog.setAttribute('aria-labelledby','heading');$('h2').id='heading';
+ $('#surprise').focus({preventScroll:true});seen.add(current);all('.letter')[current].classList.add('read');
+ if(seen.size===6)$('#ps').textContent='P. D. La séptima te la digo al oído.';
+}
+dialog.onclose=()=>{dialog.setAttribute('aria-labelledby','moment');all('.letter')[current].focus({preventScroll:true})};
+const seal=$('#peel');
+seal.onclick=peel;seal.onpointerdown=e=>{pos=[e.clientX,e.clientY];seal.setPointerCapture(e.pointerId)};
+seal.onpointermove=e=>{if(!pos)return;let x=e.clientX-pos[0],y=e.clientY-pos[1];seal.style.transform='translate('+x+'px,'+y+'px) rotate('+x/2+'deg)';if(Math.hypot(x,y)>48){pos=null;peel()}};
+seal.onpointercancel=seal.onpointerup=()=>{pos=null;seal.style.transform=''};
+$('#surprise').onclick=()=>{$('#extra').hidden=false;$('#surprise').hidden=true;$('form button').focus({preventScroll:true});$('#extra').scrollIntoView({block:'nearest'})};
+</script></body></html>

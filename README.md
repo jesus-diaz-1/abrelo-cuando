@@ -1,9 +1,9 @@
 # Ábrelo cuando…
 
-Elige un sobre y despega el sello para desplegar la carta. Guárdala o usa Escape. La posdata aparece al leer las seis.
+Abre el buzón y elige una carta. Arrastra el sello o púlsalo. Cada carta incluye una respuesta oculta. Guarda los sobres y descubre la posdata al leer los seis.
 
 ## Edición
 
-En `cartas` edita el momento y el mensaje de cada fila. Los otros campos contienen color y dibujo del sello.
+Cada elemento de `cartas` contiene momento, sello, color, texto, acción y sorpresa. Cambia las frases conservando las comillas.
 
-Los estilos, ilustraciones y controles viven en `index.html`. Guarda en UTF-8 y publica desde la raíz de `main` en GitHub Pages. Usa Tab y Enter o la pantalla táctil. Se respeta la preferencia de movimiento reducido. El repositorio es público, evita datos privados.
+El archivo `index.html` contiene las ilustraciones y la lógica. Conserva la codificación UTF-8. GitHub Pages sirve la raíz de `main`. Usa Tab y Enter para los botones. Las animaciones respetan la preferencia de movimiento reducido. Evita incluir datos privados en este repositorio público.
